@@ -1,0 +1,385 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MehEdi Free WiFi Hotspot</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#edf2f8;
+ color:#172b46;
+}
+
+.header{
+ background:linear-gradient(135deg,#10233f,#1769cc);
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+}
+
+.header h1{margin:0;font-size:25px}
+.header p{color:#d8e8ff;font-size:13px}
+
+.container{
+ max-width:480px;
+ margin:20px auto;
+ padding:12px;
+}
+
+.card{
+ background:white;
+ border-radius:16px;
+ padding:20px;
+ margin-bottom:16px;
+ box-shadow:0 4px 18px #00000010;
+}
+
+h2{font-size:19px;margin-top:0}
+
+.tabs{
+ display:flex;
+ gap:10px;
+ margin-bottom:18px;
+}
+
+.tabs button{
+ flex:1;
+ padding:14px 5px;
+ border:0;
+ border-radius:9px;
+ background:#dce6f3;
+ color:#173456;
+ font-weight:bold;
+ font-size:15px;
+}
+
+.tabs button.active{
+ background:#1769cc;
+ color:white;
+}
+
+.section{display:none}
+.section.active{display:block}
+
+.packages{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.package{
+ border:2px solid #dce5f0;
+ border-radius:12px;
+ padding:14px 5px;
+ text-align:center;
+ cursor:pointer;
+}
+
+.package:has(input:checked){
+ border-color:#1769cc;
+ background:#eef5ff;
+}
+
+.package input{accent-color:#1769cc}
+
+.price{
+ font-size:24px;
+ font-weight:bold;
+ margin:9px 0;
+ color:#1769cc;
+}
+
+.methods{
+ display:flex;
+ gap:10px;
+ margin-top:12px;
+}
+
+.method{
+ flex:1;
+ padding:14px 5px;
+ text-align:center;
+ border-radius:10px;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.bkash{background:#d92972}
+.nagad{background:#673ab7}
+
+.method input{
+ width:auto;
+ margin:0 4px 0 0;
+}
+
+.number{
+ background:#f2f5fa;
+ padding:14px;
+ border-radius:9px;
+ margin-top:12px;
+ text-align:center;
+ line-height:1.8;
+}
+
+.number strong{
+ font-size:18px;
+ color:#1769cc;
+}
+
+.copybtn{
+ background:#dce8f8;
+ color:#1769cc;
+ padding:7px 13px;
+ border:0;
+ border-radius:6px;
+ font-weight:bold;
+}
+
+label.title{
+ display:block;
+ margin-top:14px;
+ font-weight:bold;
+ font-size:14px;
+}
+
+input[type="tel"],
+input[type="text"]{
+ width:100%;
+ padding:14px;
+ border:1px solid #ccd5e0;
+ border-radius:9px;
+ margin-top:8px;
+ font-size:15px;
+}
+
+.mainbtn{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:10px;
+ background:#1769cc;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:17px;
+ cursor:pointer;
+}
+
+.voucherbtn{background:#15945a}
+
+.note{
+ font-size:12px;
+ line-height:1.6;
+ color:#718096;
+}
+
+.footer{
+ text-align:center;
+ color:#8793a5;
+ font-size:12px;
+ padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<h1>MehEdi Free WiFi Hotspot</h1>
+<p>Welcome! Enjoy Fast & Reliable Internet</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<div class="tabs">
+<button id="payTab" class="active"
+onclick="showTab('payment')">
+💳 Payment
+</button>
+
+<button id="voucherTab"
+onclick="showTab('voucher')">
+🎫 Voucher
+</button>
+</div>
+
+<!-- PAYMENT SECTION -->
+
+<div id="payment" class="section active">
+
+<h2>Choose Internet Package</h2>
+
+<form id="paymentForm">
+
+<div class="packages">
+
+<label class="package">
+<input type="radio" name="pkg"
+value="1 Hour - 10 Tk" checked>
+<div>1 Hour</div>
+<div class="price">৳10</div>
+</label>
+
+<label class="package">
+<input type="radio" name="pkg"
+value="1 Day - 30 Tk">
+<div>1 Day</div>
+<div class="price">৳30</div>
+</label>
+
+<label class="package">
+<input type="radio" name="pkg"
+value="7 Days - 150 Tk">
+<div>7 Days</div>
+<div class="price">৳150</div>
+</label>
+
+<label class="package">
+<input type="radio" name="pkg"
+value="30 Days - 400 Tk">
+<div>30 Days</div>
+<div class="price">৳400</div>
+</label>
+
+</div>
+
+<h2 style="margin-top:25px">
+Select Payment Method
+</h2>
+
+<div class="methods">
+
+<label class="method bkash">
+<input type="radio" name="method"
+value="bKash" checked>
+bKash
+</label>
+
+<label class="method nagad">
+<input type="radio" name="method"
+value="Nagad">
+Nagad
+</label>
+
+</div>
+
+<div class="number">
+Payment Number<br>
+<strong>+8801936860440</strong>
+<br>
+<button type="button" class="copybtn"
+onclick="copyNumber()">
+Copy Number
+</button>
+</div>
+
+<p class="note">
+Send the exact package amount to this number
+using the selected payment service.
+Then enter your transaction details below.
+</p>
+
+<label class="title">Your Mobile Number</label>
+<input type="tel" name="phone"
+placeholder="01XXXXXXXXX" required>
+
+<label class="title">Transaction ID</label>
+<input type="text" name="trx"
+placeholder="Enter Transaction ID" required>
+
+<button class="mainbtn" type="submit">
+Submit Payment
+</button>
+
+</form>
+
+</div>
+
+<!-- VOUCHER SECTION -->
+
+<div id="voucher" class="section">
+
+<h2>Activate Your Internet Voucher</h2>
+
+<p class="note">
+Already have a WiFi Voucher Code?
+Enter your code below.
+</p>
+
+<form id="voucherForm">
+
+<label class="title">Voucher Code</label>
+
+<input type="text" name="voucher"
+placeholder="Enter Your Voucher Code"
+required>
+
+<button class="mainbtn voucherbtn"
+type="submit">
+Activate Voucher
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<div class="footer">
+MehEdi Free WiFi Hotspot
+<br>
+Powered by ESP32
+</div>
+
+</div>
+
+<script>
+
+function showTab(tab){
+
+document.querySelectorAll('.section')
+.forEach(s=>s.classList.remove('active'));
+
+document.querySelectorAll('.tabs button')
+.forEach(b=>b.classList.remove('active'));
+
+document.getElementById(tab).classList.add('active');
+
+document.getElementById(
+tab==='payment'?'payTab':'voucherTab'
+).classList.add('active');
+
+}
+
+function copyNumber(){
+ navigator.clipboard.writeText('+8801936860440')
+ .then(()=>alert('Payment number copied!'))
+ .catch(()=>alert('Copy failed. Please copy manually.'));
+}
+
+document.getElementById('paymentForm')
+.addEventListener('submit',function(e){
+ e.preventDefault();
+ alert('Demo only: Payment submitted for manual verification.');
+});
+
+document.getElementById('voucherForm')
+.addEventListener('submit',function(e){
+ e.preventDefault();
+ alert('Demo only: Voucher verification is not connected yet.');
+});
+
+</script>
+
+</body>
+</html>
